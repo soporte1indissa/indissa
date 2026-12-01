@@ -17,8 +17,9 @@
                         heading: ['Arimo', 'Arial', 'sans-serif'],
                     },
                     colors: {
-                        avicolaBtn: '#f3b749',
-                        avicolaBtnHover: '#e0a435',
+                        avicolaHeader: '#8c8b85',
+                        avicolaBtn: '#f2b749',
+                        avicolaBtnHover: '#dfa334',
                         avicolaTitle: '#2b241e',
                         avicolaText: '#666666',
                     }
@@ -26,129 +27,89 @@
             }
         }
     </script>
-
-    <style>
-        /* Fondo continuo compartido por Header y Banner igual al sitio original */
-        .eggs-hero-wrapper {
-            position: relative;
-            overflow: hidden;
-            background-color: #e5e4e0;
-        }
-        .eggs-hero-bg {
-            position: absolute;
-            inset: -20px;
-            background-image: url('banner.jpg'), url('https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center 45%;
-            filter: blur(5px) brightness(1.06) contrast(0.92);
-            transform: scale(1.06);
-            z-index: 0;
-        }
-        .eggs-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.28);
-            z-index: 1;
-        }
-    </style>
 </head>
 <body class="font-sans text-avicolaText bg-white flex flex-col min-h-screen antialiased">
 
-    <!-- BLOQUE SUPERIOR UNIFICADO (HEADER TRANSPARENTE GRIS + BANNER DIFUMINADO) -->
-    <div class="eggs-hero-wrapper">
-        <div class="eggs-hero-bg"></div>
-        <div class="eggs-hero-overlay"></div>
+    <!-- HEADER CON ALTURA Y TAMAÑO DE LOGO EXACTOS AL SITIO ORIGINAL -->
+    <header class="bg-avicolaHeader w-full">
+        <div class="w-full max-w-[1800px] mx-auto px-6 lg:px-14 h-[130px] lg:h-[200px] flex justify-between items-center">
+            
+            <!-- Logo al tamaño real de la página original (168px de alto en desktop) -->
+            <a href="https://huevosdemixco.com/" class="flex items-center shrink-0">
+                <img src="logo.png" alt="Huevos de Mixco" class="h-[100px] lg:h-[168px] w-auto object-contain">
+            </a>
 
-        <!-- HEADER EXACTAMENTE COMO LA CAPTURA ORIGINAL -->
-        <header class="relative z-30 bg-[#7e7d78]/85 backdrop-blur-[2px]">
-            <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 py-2.5 flex justify-between items-center">
-                
-                <!-- Logo izquierda -->
-                <a href="https://huevosdemixco.com/" class="flex items-center shrink-0">
-                    <img src="logo.png" alt="Huevos de Mixco" class="h-[95px] md:h-[122px] w-auto object-contain">
-                </a>
-
-                <!-- Menú + Botón Contacto -->
-                <div class="hidden lg:flex items-center">
-                    <nav class="flex items-center space-x-7 text-[13.5px] font-normal text-white mr-12">
-                        <a href="https://huevosdemixco.com/" class="hover:text-avicolaBtn transition-colors">Inicio</a>
-                        <a href="https://huevosdemixco.com/nosotros/" class="hover:text-avicolaBtn transition-colors">Nosotros</a>
-                        
-                        <div class="relative group py-2">
-                            <a href="https://huevosdemixco.com/productos/" class="hover:text-avicolaBtn transition-colors inline-flex items-center gap-1">
-                                <span>Productos</span>
-                                <svg class="w-3 h-3 stroke-current fill-none mt-0.5 opacity-80" stroke-width="2" viewBox="0 0 24 24">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
-                            </a>
-                            <div class="absolute left-0 top-full w-52 bg-white text-avicolaTitle rounded shadow-lg border border-stone-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                                <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block px-4 py-2 text-[13px] hover:bg-amber-50 hover:text-avicolaBtnHover transition-colors">Huevo Blanco &amp; rosado</a>
-                                <a href="https://huevosdemixco.com/abonicola/" class="block px-4 py-2 text-[13px] hover:bg-amber-50 hover:text-avicolaBtnHover transition-colors">Abonícola</a>
-                            </div>
+            <!-- Menú + Botón Contacto con proporciones exactas -->
+            <div class="hidden lg:flex items-center">
+                <nav class="flex items-center space-x-7 text-[14px] font-normal text-white mr-12">
+                    <a href="https://huevosdemixco.com/" class="hover:text-avicolaBtn transition-colors">Inicio</a>
+                    <a href="https://huevosdemixco.com/nosotros/" class="hover:text-avicolaBtn transition-colors">Nosotros</a>
+                    
+                    <div class="relative group py-2">
+                        <a href="https://huevosdemixco.com/productos/" class="hover:text-avicolaBtn transition-colors inline-flex items-center gap-1">
+                            <span>Productos</span>
+                            <svg class="w-3 h-3 stroke-current fill-none mt-0.5 opacity-80" stroke-width="2" viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 top-full w-52 bg-white text-avicolaTitle rounded shadow-lg border border-stone-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block px-4 py-2 text-[13px] hover:bg-amber-50 hover:text-avicolaBtnHover transition-colors">Huevo Blanco &amp; rosado</a>
+                            <a href="https://huevosdemixco.com/abonicola/" class="block px-4 py-2 text-[13px] hover:bg-amber-50 hover:text-avicolaBtnHover transition-colors">Abonícola</a>
                         </div>
+                    </div>
 
-                        <a href="https://huevosdemixco.com/nuestro-equipo/" class="hover:text-avicolaBtn transition-colors">Nuestro equipo</a>
-                        <a href="https://huevosdemixco.com/plazas-disponibles/" class="hover:text-avicolaBtn transition-colors">Plazas Disponibles</a>
-                    </nav>
+                    <a href="https://huevosdemixco.com/nuestro-equipo/" class="hover:text-avicolaBtn transition-colors">Nuestro equipo</a>
+                    <a href="https://huevosdemixco.com/plazas-disponibles/" class="hover:text-avicolaBtn transition-colors">Plazas Disponibles</a>
+                </nav>
 
-                    <a href="https://huevosdemixco.com/contacto/" class="bg-avicolaBtn hover:bg-avicolaBtnHover text-white text-[13.5px] font-normal px-8 py-2.5 rounded-full transition-colors">
-                        Contacto
-                    </a>
-                </div>
-
-                <!-- Botón Menú Móvil -->
-                <button id="mobile-btn" type="button" class="lg:hidden text-white p-2 rounded border border-white/30 hover:bg-white/10 focus:outline-none">
-                    <i class="fas fa-bars text-lg"></i>
-                </button>
+                <a href="https://huevosdemixco.com/contacto/" class="bg-avicolaBtn hover:bg-avicolaBtnHover text-white text-[14px] font-normal px-7 py-2.5 rounded-full transition-colors">
+                    Contacto
+                </a>
             </div>
 
-            <!-- Menú Móvil -->
-            <div id="mobile-menu" class="hidden lg:hidden bg-[#72716c] border-t border-white/15 px-6 py-4 space-y-2.5 text-[14px] text-white">
-                <a href="https://huevosdemixco.com/" class="block py-1 hover:text-avicolaBtn">Inicio</a>
-                <a href="https://huevosdemixco.com/nosotros/" class="block py-1 hover:text-avicolaBtn">Nosotros</a>
-                <a href="https://huevosdemixco.com/productos/" class="block py-1 hover:text-avicolaBtn">Productos</a>
-                <div class="pl-4 space-y-1.5 text-xs text-white/85 border-l border-avicolaBtn">
-                    <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block hover:text-avicolaBtn">Huevo Blanco &amp; rosado</a>
-                    <a href="https://huevosdemixco.com/abonicola/" class="block hover:text-avicolaBtn">Abonícola</a>
-                </div>
-                <a href="https://huevosdemixco.com/nuestro-equipo/" class="block py-1 hover:text-avicolaBtn">Nuestro equipo</a>
-                <a href="https://huevosdemixco.com/plazas-disponibles/" class="block py-1 hover:text-avicolaBtn">Plazas Disponibles</a>
-                <div class="pt-2">
-                    <a href="https://huevosdemixco.com/contacto/" class="block text-center bg-avicolaBtn text-white py-2 rounded-full">Contacto</a>
-                </div>
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-btn" type="button" class="lg:hidden text-white p-2.5 rounded border border-white/30 hover:bg-white/10 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#7c7b75] border-t border-white/15 px-6 py-4 space-y-2.5 text-[14px] text-white">
+            <a href="https://huevosdemixco.com/" class="block py-1 hover:text-avicolaBtn">Inicio</a>
+            <a href="https://huevosdemixco.com/nosotros/" class="block py-1 hover:text-avicolaBtn">Nosotros</a>
+            <a href="https://huevosdemixco.com/productos/" class="block py-1 hover:text-avicolaBtn">Productos</a>
+            <div class="pl-4 space-y-1.5 text-xs text-white/85 border-l border-avicolaBtn">
+                <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block hover:text-avicolaBtn">Huevo Blanco &amp; rosado</a>
+                <a href="https://huevosdemixco.com/abonicola/" class="block hover:text-avicolaBtn">Abonícola</a>
             </div>
-        </header>
+            <a href="https://huevosdemixco.com/nuestro-equipo/" class="block py-1 hover:text-avicolaBtn">Nuestro equipo</a>
+            <a href="https://huevosdemixco.com/plazas-disponibles/" class="block py-1 hover:text-avicolaBtn">Plazas Disponibles</a>
+            <div class="pt-2">
+                <a href="https://huevosdemixco.com/contacto/" class="block text-center bg-avicolaBtn text-white py-2 rounded-full">Contacto</a>
+            </div>
+        </div>
+    </header>
 
-        <!-- BANNER HERO CON TÍTULO CENTRAL -->
-        <section class="relative z-10 h-[215px] md:h-[245px] flex items-center justify-center px-4">
-            <h1 class="font-heading text-[28px] md:text-[38px] font-bold text-avicolaTitle uppercase tracking-[0.02em] text-center">
-                POLÍTICA DE PRIVACIDAD
-            </h1>
-        </section>
-    </div>
-
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- CONTENIDO PRINCIPAL LIMPIO SIN BANNER DE IMAGEN -->
     <main class="flex-grow py-16 px-6 bg-white">
         <div class="max-w-4xl mx-auto">
             
-            <!-- Encabezado centrado idéntico a "PLAZAS DISPONIBLES / NUESTRAS PLAZAS DISPONIBLES" -->
-            <div class="text-center mb-14">
+            <div class="text-center mb-14 pb-8 border-b border-stone-200">
                 <span class="block text-[11px] font-semibold uppercase tracking-[0.22em] text-avicolaBtn mb-2">
-                    POLÍTICA DE PRIVACIDAD
-                </span>
-                <h2 class="font-heading text-[24px] md:text-[30px] font-bold text-avicolaTitle uppercase leading-[1.2] tracking-[0.01em] mb-2">
                     HUEVOS DE MIXCO
-                </h2>
+                </span>
+                <h1 class="font-heading text-[28px] md:text-[36px] font-bold text-avicolaTitle uppercase leading-[1.2] tracking-[0.01em] mb-2">
+                    POLÍTICA DE PRIVACIDAD
+                </h1>
                 <p class="text-[13px] text-[#888888]">Última actualización: 01/12/2026</p>
             </div>
 
-            <!-- Secciones legales -->
             <div class="space-y-8 text-[14.5px] leading-[1.75] text-avicolaText">
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         1. Quiénes somos
-                    </h3>
+                    </h2>
                     <p>
                         El responsable del tratamiento de tus datos es <strong class="text-avicolaTitle font-semibold">Huevos de Mixco</strong>, con domicilio en Mixco, Guatemala.<br>
                         Contacto de privacidad: <a href="mailto:telemarketing@huevosdemixco.com" class="text-avicolaBtnHover font-medium hover:underline">telemarketing@huevosdemixco.com</a>.
@@ -156,18 +117,18 @@
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         2. A qué se aplica esta política
-                    </h3>
+                    </h2>
                     <p>
                         A nuestro sitio web (<a href="https://huevosdemixco.com" class="text-avicolaBtnHover hover:underline">huevosdemixco.com</a>) y a los canales de atención que operamos por WhatsApp, Messenger e Instagram (en adelante, los «canales de mensajería»), que funcionan con las plataformas de Meta.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         3. Qué datos recopilamos
-                    </h3>
+                    </h2>
                     <ul class="space-y-2 list-disc pl-6">
                         <li><strong class="text-avicolaTitle font-semibold">Mensajes:</strong> el contenido de los mensajes que nos envías (texto, imágenes, audios, documentos y ubicación) y la fecha y hora de cada uno.</li>
                         <li><strong class="text-avicolaTitle font-semibold">Identificadores:</strong> tu identificador de usuario en el canal (por ejemplo, el ID de Instagram o Messenger asignado a nuestra cuenta, o tu número de WhatsApp) y el nombre de perfil público que el canal comparte con nosotros.</li>
@@ -179,9 +140,9 @@
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         4. Para qué usamos tus datos
-                    </h3>
+                    </h2>
                     <ul class="space-y-1.5 list-disc pl-6">
                         <li>Responder tus consultas y atenderte por los canales de mensajería.</li>
                         <li>Gestionar pedidos, cotizaciones, pagos, entregas y solicitudes de atención o soporte.</li>
@@ -195,18 +156,18 @@
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         5. Asistente automatizado
-                    </h3>
+                    </h2>
                     <p>
                         Parte de nuestras respuestas las genera un asistente con inteligencia artificial. En cualquier momento puedes pedir que te atienda una persona, escribiéndolo en el chat o eligiendo la opción de asesor del menú.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         6. Con quién compartimos datos
-                    </h3>
+                    </h2>
                     <p class="mb-2">
                         Compartimos datos solo con proveedores tecnológicos que los procesan por nuestra cuenta para prestar el servicio de atención y mensajería:
                     </p>
@@ -223,63 +184,63 @@
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         7. Transferencias internacionales
-                    </h3>
+                    </h2>
                     <p>
                         Estos proveedores pueden procesar datos fuera de Guatemala, incluidos Estados Unidos y otros países.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         8. Cuánto tiempo conservamos tus datos
-                    </h3>
+                    </h2>
                     <p>
                         Conservamos tus datos por 24 meses máximo desde tu último contacto, o por el tiempo que exija la ley (por ejemplo, registros contables o fiscales). Después los eliminamos o anonimizamos.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         9. Seguridad
-                    </h3>
+                    </h2>
                     <p>
                         Aplicamos medidas técnicas y organizativas razonables para proteger tus datos, como control de acceso, conexiones cifradas y protección de credenciales.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         10. Tus derechos
-                    </h3>
+                    </h2>
                     <p>
                         Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso. Escríbenos a <a href="mailto:telemarketing@huevosdemixco.com" class="text-avicolaBtnHover font-medium hover:underline">telemarketing@huevosdemixco.com</a> y respondemos en un plazo máximo de 30 días. Para eliminar tus datos, sigue las instrucciones detalladas en nuestra página de <a href="eliminar-datos.html" class="text-avicolaBtnHover font-medium underline hover:text-amber-700">Instrucciones de Eliminación de Datos</a>.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         11. Menores de edad
-                    </h3>
+                    </h2>
                     <p>
                         Nuestros servicios no están dirigidos a menores de edad y no recopilamos datos de ellos de forma intencional.
                     </p>
                 </section>
 
                 <section>
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         12. Cambios en esta política
-                    </h3>
+                    </h2>
                     <p>
                         Podemos actualizar esta política. Publicaremos la versión vigente en esta página con su fecha de actualización.
                     </p>
                 </section>
 
                 <section class="border-t border-stone-200 pt-6">
-                    <h3 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
+                    <h2 class="font-heading text-[17px] font-bold text-avicolaTitle mb-1.5">
                         13. Contacto
-                    </h3>
+                    </h2>
                     <p>
                         <strong class="text-avicolaTitle font-semibold">Huevos de Mixco</strong> · Mixco, Guatemala · <a href="mailto:telemarketing@huevosdemixco.com" class="text-avicolaBtnHover font-medium hover:underline">telemarketing@huevosdemixco.com</a> · PBX: (+502) 2493-1200 / 2493-1212.
                     </p>
@@ -295,7 +256,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
                 
                 <div class="space-y-4">
-                    <img src="logo.png" alt="Huevos de Mixco" class="h-24 w-auto object-contain">
+                    <img src="logo.png" alt="Huevos de Mixco" class="h-28 w-auto object-contain">
                     <p class="text-sm text-stone-400 leading-relaxed">
                         En Huevos de Mixco acompañamos la alimentación diaria de los hogares guatemaltecos con huevos frescos y de calidad.
                     </p>
@@ -343,11 +304,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- BOTÓN FLOTANTE DE WHATSAPP IGUAL AL SITIO ORIGINAL -->
-    <a href="https://huevosdemixco.com/contacto/" aria-label="Contacto" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105">
-        <i class="fab fa-whatsapp text-3xl"></i>
-    </a>
 
     <script>
         const mobileBtn = document.getElementById('mobile-btn');
