@@ -1,216 +1,311 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instrucciones de Eliminación de Datos - INDISSA</title>
+    <title>Eliminación de Datos – Huevos de Mixco</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome para los íconos -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
                     colors: {
-                        brandGreen: '#78c846',
-                        darkBg: '#0b1121',
-                        cardBg: '#111827',
+                        avicolaYellow: '#F59E0B',
+                        avicolaGold: '#D97706',
+                        avicolaRed: '#B91C1C',
+                        avicolaDark: '#1F2937',
+                        avicolaCream: '#FFFBEB',
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Script crítico en el Head para evitar el parpadeo blanco -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        } else {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
-
-    <style>
-        .tech-grid {
-            background-image: linear-gradient(to right, rgba(31, 41, 55, 0.2) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(31, 41, 55, 0.2) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at center, black, transparent 85%);
-            -webkit-mask-image: radial-gradient(circle at center, black, transparent 85%);
-        }
-        .dark .tech-grid {
-            background-image: linear-gradient(to right, #1f2937 1px, transparent 1px),
-                              linear-gradient(to bottom, #1f2937 1px, transparent 1px);
-        }
-    </style>
 </head>
-<body class="font-sans text-slate-700 dark:text-slate-300 antialiased bg-slate-50 dark:bg-darkBg flex flex-col min-h-screen selection:bg-brandGreen selection:text-white transition-colors duration-300">
+<body class="font-sans text-slate-700 bg-[#FAFAF9] flex flex-col min-h-screen antialiased selection:bg-avicolaYellow selection:text-white">
 
-    <!-- CONTENEDOR MAESTRO DE NAVEGACIÓN DINÁMICA -->
-    <div id="global-header" class="sticky top-0 z-50"></div>
-
-    <!-- Contenido Principal -->
-    <main class="relative flex-grow py-16 overflow-hidden">
-        <div class="absolute inset-0 tech-grid opacity-10 dark:opacity-25 pointer-events-none"></div>
-
-        <div class="container mx-auto px-4 max-w-4xl relative z-10">
+    <!-- ENCABEZADO FIEL A HUEVOSDEMIXCO.COM -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
             
-            <div class="text-center mb-12">
-                <span class="text-brandGreen font-mono text-xs uppercase tracking-widest block mb-2">// Derechos ARCO & Plataformas Meta</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-                    Instrucciones para <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGreen to-green-400">Eliminación de Datos</span>
-                </h1>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-light text-sm md:text-base">
-                    Si te comunicaste con INDISSA por WhatsApp, Messenger o Instagram y deseas solicitar el borrado de tus registros, sigue el procedimiento a continuación.
-                </p>
-                <div class="w-16 h-1 bg-brandGreen mx-auto rounded-full mt-4"></div>
-            </div>
+            <!-- Logo -->
+            <a href="https://huevosdemixco.com/" class="flex items-center">
+                <img src="logo.png" alt="Huevos de Mixco" class="h-14 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                <div id="logo-fallback" style="display:none;" class="items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-full bg-avicolaYellow text-white flex items-center justify-center font-heading font-extrabold text-lg shadow-sm">
+                        <i class="fas fa-egg"></i>
+                    </span>
+                    <div class="leading-tight">
+                        <span class="font-heading font-extrabold text-lg text-avicolaDark tracking-tight block">HUEVOS DE MIXCO</span>
+                        <span class="text-[10px] uppercase tracking-widest text-avicolaGold font-semibold block">100% Frescos y de Calidad</span>
+                    </div>
+                </div>
+            </a>
 
-            <div class="bg-white dark:bg-cardBg rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-xl space-y-8 text-sm md:text-base leading-relaxed">
+            <!-- Navegación Desktop -->
+            <nav class="hidden lg:flex items-center space-x-7 font-heading font-semibold text-sm text-avicolaDark">
+                <a href="https://huevosdemixco.com/" class="hover:text-avicolaGold transition">Inicio</a>
+                <a href="https://huevosdemixco.com/nosotros/" class="hover:text-avicolaGold transition">Nosotros</a>
                 
-                <!-- Paso a paso -->
-                <section>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 flex items-center">
-                        <i class="fas fa-list-check text-brandGreen mr-3 text-xl"></i> Paso a paso para solicitar la eliminación
-                    </h2>
-
-                    <div class="space-y-6">
-                        <div class="flex items-start bg-slate-50 dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                            <div class="w-9 h-9 rounded-xl bg-brandGreen/10 text-brandGreen font-bold font-mono flex items-center justify-center shrink-0 mr-4 border border-brandGreen/20">
-                                1
-                            </div>
-                            <div>
-                                <p class="text-slate-700 dark:text-slate-300">
-                                    Envía un correo electrónico a <a href="mailto:administracion@indissa.com?subject=Eliminación%20de%20datos" class="text-brandGreen hover:underline font-mono font-medium">administracion@indissa.com</a> con el asunto <strong class="text-slate-900 dark:text-white">«Eliminación de datos»</strong>.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-slate-50 dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                            <div class="w-9 h-9 rounded-xl bg-brandGreen/10 text-brandGreen font-bold font-mono flex items-center justify-center shrink-0 mr-4 border border-brandGreen/20">
-                                2
-                            </div>
-                            <div class="w-full">
-                                <p class="text-slate-700 dark:text-slate-300 mb-2">Indica en el cuerpo de tu mensaje los siguientes datos:</p>
-                                <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400 font-light text-sm">
-                                    <li>Tu nombre completo.</li>
-                                    <li>El canal que utilizaste para comunicarte (WhatsApp, Messenger o Instagram).</li>
-                                    <li>Tu nombre de usuario de Instagram, nombre de perfil de Facebook o el número telefónico de WhatsApp desde el que nos escribiste.</li>
-                                    <li>Si lo recuerdas, la fecha aproximada de la última conversación.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-slate-50 dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                            <div class="w-9 h-9 rounded-xl bg-brandGreen/10 text-brandGreen font-bold font-mono flex items-center justify-center shrink-0 mr-4 border border-brandGreen/20">
-                                3
-                            </div>
-                            <div>
-                                <p class="text-slate-700 dark:text-slate-300">
-                                    Para proteger tu privacidad, podemos solicitarte confirmar tu identidad (por ejemplo, respondiéndote un código de verificación desde nuestra cuenta oficial a través del mismo canal).
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-slate-50 dark:bg-slate-900/40 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-                            <div class="w-9 h-9 rounded-xl bg-brandGreen/10 text-brandGreen font-bold font-mono flex items-center justify-center shrink-0 mr-4 border border-brandGreen/20">
-                                4
-                            </div>
-                            <div>
-                                <p class="text-slate-700 dark:text-slate-300">
-                                    Procesamos tu solicitud en un plazo máximo de <strong class="text-slate-900 dark:text-white">30 días</strong> y te notificamos por correo una vez concluido el proceso.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Qué eliminamos / Qué conservamos -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-                    <div class="bg-slate-50 dark:bg-slate-900/60 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center">
-                            <i class="far fa-trash-alt text-brandGreen mr-2"></i> Qué eliminamos
-                        </h3>
-                        <p class="text-slate-600 dark:text-slate-400 font-light text-sm leading-relaxed">
-                            Los mensajes, los archivos adjuntos, los identificadores y los datos de contacto asociados a tu conversación, tanto en nuestros sistemas internos como en las plataformas y proveedores que los procesan por nuestra cuenta, cuando aplique.
-                        </p>
-                    </div>
-
-                    <div class="bg-slate-50 dark:bg-slate-900/60 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center">
-                            <i class="fas fa-file-invoice text-brandGreen mr-2"></i> Qué podemos conservar
-                        </h3>
-                        <p class="text-slate-600 dark:text-slate-400 font-light text-sm leading-relaxed">
-                            Únicamente la información que la legislación guatemalteca nos obligue a preservar, como registros contables o fiscales de pedidos y pagos facturados. Se conservan solo durante el plazo exigido por ley y con ese fin específico.
-                        </p>
+                <!-- Dropdown Productos -->
+                <div class="relative group py-2">
+                    <a href="https://huevosdemixco.com/productos/" class="hover:text-avicolaGold transition flex items-center gap-1.5">
+                        Productos <i class="fas fa-chevron-down text-[10px] text-slate-400 group-hover:text-avicolaGold transition"></i>
+                    </a>
+                    <div class="absolute left-0 top-full w-56 bg-white rounded-xl shadow-lg border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-avicolaCream hover:text-avicolaGold transition">Huevo Blanco &amp; rosado</a>
+                        <a href="https://huevosdemixco.com/abonicola/" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-avicolaCream hover:text-avicolaGold transition">Abonícola</a>
                     </div>
                 </div>
 
-                <!-- Avisos Importantes -->
-                <section class="border-t border-slate-200 dark:border-slate-800 pt-6">
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Información Importante</h3>
-                    <ul class="space-y-2 text-slate-600 dark:text-slate-400 font-light text-sm list-disc pl-5">
-                        <li>Eliminar tus datos en nuestros sistemas no borra los mensajes que están almacenados en tu propia cuenta o dispositivo de WhatsApp, Messenger o Instagram. Esos los gestionas tú directamente desde cada aplicación.</li>
-                        <li>Meta Platforms conserva su propia copia conforme a sus términos de servicio. Para consultar o depurar esa información, utiliza las herramientas oficiales de privacidad provistas por Meta.</li>
-                    </ul>
-                </section>
+                <!-- Dropdown Nuestro Equipo -->
+                <div class="relative group py-2">
+                    <a href="https://huevosdemixco.com/nuestro-equipo/" class="hover:text-avicolaGold transition flex items-center gap-1.5">
+                        Nuestro equipo <i class="fas fa-chevron-down text-[10px] text-slate-400 group-hover:text-avicolaGold transition"></i>
+                    </a>
+                    <div class="absolute left-0 top-full w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <a href="https://huevosdemixco.com/plazas-disponibles/" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-avicolaCream hover:text-avicolaGold transition">Plazas Disponibles</a>
+                    </div>
+                </div>
+            </nav>
 
-                <!-- Bloque de contacto -->
-                <div class="bg-brandGreen/5 border border-brandGreen/20 rounded-2xl p-6 text-center">
-                    <p class="text-slate-900 dark:text-white font-medium mb-1">¿Tienes dudas sobre el proceso?</p>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
-                        Contáctanos en: <a href="mailto:administracion@indissa.com" class="text-brandGreen hover:underline font-mono">administracion@indissa.com</a> · INDISSA · 8 Av 8-35 Zona 8, Mixco, Guatemala.
+            <!-- Botón Contacto Desktop -->
+            <div class="hidden lg:block">
+                <a href="https://huevosdemixco.com/contacto/" class="bg-avicolaYellow hover:bg-avicolaGold text-white font-heading font-bold text-sm px-6 py-2.5 rounded-full shadow-sm transition">
+                    Contacto
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-btn" type="button" class="lg:hidden text-avicolaDark p-2 rounded-lg border border-slate-200 hover:bg-slate-50 focus:outline-none">
+                <i class="fas fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3 font-heading text-sm font-semibold">
+            <a href="https://huevosdemixco.com/" class="block py-1 text-avicolaDark hover:text-avicolaGold">Inicio</a>
+            <a href="https://huevosdemixco.com/nosotros/" class="block py-1 text-avicolaDark hover:text-avicolaGold">Nosotros</a>
+            <a href="https://huevosdemixco.com/productos/" class="block py-1 text-avicolaDark hover:text-avicolaGold">Productos</a>
+            <div class="pl-4 space-y-2 text-xs text-slate-500 border-l-2 border-amber-200">
+                <a href="https://huevosdemixco.com/huevo-blanco-rosado/" class="block hover:text-avicolaGold">Huevo Blanco &amp; rosado</a>
+                <a href="https://huevosdemixco.com/abonicola/" class="block hover:text-avicolaGold">Abonícola</a>
+            </div>
+            <a href="https://huevosdemixco.com/nuestro-equipo/" class="block py-1 text-avicolaDark hover:text-avicolaGold">Nuestro equipo</a>
+            <div class="pl-4 space-y-2 text-xs text-slate-500 border-l-2 border-amber-200">
+                <a href="https://huevosdemixco.com/plazas-disponibles/" class="block hover:text-avicolaGold">Plazas Disponibles</a>
+            </div>
+            <div class="pt-2">
+                <a href="https://huevosdemixco.com/contacto/" class="block text-center bg-avicolaYellow text-white font-bold py-2.5 rounded-full">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER INTERNO ESTILO HUEVOS DE MIXCO -->
+    <section class="bg-gradient-to-r from-amber-500 via-avicolaYellow to-amber-400 text-white py-14 px-4 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="uppercase tracking-widest text-xs font-heading font-bold bg-white/20 px-4 py-1.5 rounded-full inline-block mb-3">
+                Privacidad y Protección de Información
+            </span>
+            <h1 class="font-heading text-3xl md:text-5xl font-extrabold tracking-tight mb-3 drop-shadow-sm">
+                Instrucciones de Eliminación de Datos
+            </h1>
+            <p class="text-sm md:text-base font-medium text-white/95 max-w-2xl mx-auto">
+                Si te comunicaste con Huevos de Mixco por WhatsApp, Messenger o Instagram y deseas que eliminemos tus datos, sigue estos pasos.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-grow py-14 px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-amber-100/80 p-8 md:p-12 space-y-8 text-sm md:text-base leading-relaxed">
+
+            <!-- Paso a paso -->
+            <section>
+                <h2 class="font-heading text-2xl font-bold text-avicolaDark mb-6 flex items-center">
+                    <i class="fas fa-list-check text-avicolaYellow mr-3 text-xl"></i> Paso a paso para solicitar la eliminación
+                </h2>
+
+                <div class="space-y-5">
+                    <!-- Paso 1 -->
+                    <div class="flex items-start bg-avicolaCream/60 p-5 rounded-2xl border border-amber-200/70">
+                        <div class="w-9 h-9 rounded-full bg-avicolaYellow text-white font-heading font-extrabold flex items-center justify-center shrink-0 mr-4 shadow-sm">
+                            1
+                        </div>
+                        <div>
+                            <p class="text-slate-700">
+                                Envía un correo electrónico a <a href="mailto:telemarketing@huevosdemixco.com?subject=Eliminación%20de%20datos" class="text-avicolaGold font-semibold hover:underline">telemarketing@huevosdemixco.com</a> con el asunto <strong class="text-avicolaDark">«Eliminación de datos»</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="flex items-start bg-avicolaCream/60 p-5 rounded-2xl border border-amber-200/70">
+                        <div class="w-9 h-9 rounded-full bg-avicolaYellow text-white font-heading font-extrabold flex items-center justify-center shrink-0 mr-4 shadow-sm">
+                            2
+                        </div>
+                        <div class="w-full">
+                            <p class="text-slate-700 mb-2 font-medium">Indica en el mensaje:</p>
+                            <ul class="list-disc pl-5 space-y-1.5 text-slate-600 text-sm">
+                                <li>Tu nombre completo.</li>
+                                <li>El canal que utilizaste (WhatsApp, Messenger o Instagram).</li>
+                                <li>Tu nombre de usuario de Instagram, el nombre de tu perfil de Facebook o el número de WhatsApp desde el que nos escribiste.</li>
+                                <li>Si lo recuerdas, la fecha aproximada de la conversación.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="flex items-start bg-avicolaCream/60 p-5 rounded-2xl border border-amber-200/70">
+                        <div class="w-9 h-9 rounded-full bg-avicolaYellow text-white font-heading font-extrabold flex items-center justify-center shrink-0 mr-4 shadow-sm">
+                            3
+                        </div>
+                        <div>
+                            <p class="text-slate-700">
+                                Para proteger tu información, podemos pedirte que confirmes tu identidad, por ejemplo respondiéndote desde nuestra cuenta oficial por el mismo canal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="flex items-start bg-avicolaCream/60 p-5 rounded-2xl border border-amber-200/70">
+                        <div class="w-9 h-9 rounded-full bg-avicolaYellow text-white font-heading font-extrabold flex items-center justify-center shrink-0 mr-4 shadow-sm">
+                            4
+                        </div>
+                        <div>
+                            <p class="text-slate-700">
+                                Procesamos tu solicitud en un plazo máximo de <strong class="text-avicolaDark">30 días</strong> y te confirmamos por correo electrónico cuando esté lista.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Qué eliminamos y Qué podemos conservar -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <h3 class="font-heading text-lg font-bold text-avicolaDark mb-2 flex items-center">
+                        <i class="far fa-trash-alt text-avicolaGold mr-2"></i> Qué eliminamos
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Los mensajes, los archivos adjuntos, los identificadores y los datos de contacto asociados a tu conversación, tanto en nuestros sistemas como en los proveedores que los procesan por nuestra cuenta, cuando aplique.
                     </p>
                 </div>
 
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <h3 class="font-heading text-lg font-bold text-avicolaDark mb-2 flex items-center">
+                        <i class="fas fa-file-invoice text-avicolaGold mr-2"></i> Qué podemos conservar
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        La información que la ley nos obliga a guardar, por ejemplo registros contables o fiscales de pedidos y pagos. La conservamos solo durante el plazo exigido y únicamente para ese fin.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Importante -->
+            <section class="border-t border-slate-200 pt-6">
+                <h3 class="font-heading text-lg font-bold text-avicolaDark mb-3">Importante</h3>
+                <ul class="space-y-2 text-slate-600 text-sm list-disc pl-5">
+                    <li>Eliminar tus datos en nuestros sistemas no borra los mensajes que están en tu propia cuenta de WhatsApp, Messenger o Instagram. Esos los gestionas tú directamente desde cada aplicación.</li>
+                    <li>Meta conserva su propia copia según sus políticas. Para esa información, consulta las herramientas de privacidad de Meta.</li>
+                </ul>
+            </section>
+
+            <!-- Contacto directo -->
+            <div class="bg-avicolaCream border border-amber-200 rounded-2xl p-6 text-center">
+                <p class="font-heading font-bold text-avicolaDark mb-1">Contacto de Privacidad</p>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    <a href="mailto:telemarketing@huevosdemixco.com" class="text-avicolaGold font-semibold hover:underline">telemarketing@huevosdemixco.com</a> · <strong>Huevos de Mixco</strong> · Mixco, Guatemala · PBX: (+502) 2493-1200 / 2493-1212.
+                </p>
             </div>
 
         </div>
     </main>
 
-    <!-- Pie de página (Footer) -->
-    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-white/10 pt-16 pb-12 text-slate-600 dark:text-slate-400 transition-colors">
-        <div class="container mx-auto px-4 max-w-7xl">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
-                <div>
-                    <div class="mb-6 inline-block">
-                        <img src="images/fondoB.png" alt="Logo de INDISSA" class="h-9 w-auto dark:hidden">
-                        <img src="images/fondoD.png" alt="Logo de INDISSA Dark" class="h-9 w-auto hidden dark:block">
+    <!-- PIE DE PÁGINA FIEL A HUEVOSDEMIXCO.COM -->
+    <footer class="bg-[#1C1917] text-stone-300 pt-14 pb-10 border-t-4 border-avicolaYellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
+                
+                <!-- Columna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <img src="logo.png" alt="Huevos de Mixco" class="h-12 w-auto object-contain bg-white p-1.5 rounded-xl" onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').style.display='flex';">
+                        <div id="footer-logo-fallback" style="display:none;" class="items-center gap-2">
+                            <span class="w-9 h-9 rounded-full bg-avicolaYellow text-white flex items-center justify-center font-bold">
+                                <i class="fas fa-egg"></i>
+                            </span>
+                            <span class="font-heading font-extrabold text-white text-lg">HUEVOS DE MIXCO</span>
+                        </div>
                     </div>
-                    <p class="text-xs text-slate-400 dark:text-slate-500 mb-4 -mt-2">Soluciones perfectas para su negocio</p>
-                    <ul class="space-y-3 text-sm font-light text-slate-700 dark:text-slate-400">
-                        <li class="flex items-center"><i class="far fa-envelope text-brandGreen w-5 text-base"></i><span class="ml-2">soporte1@indissa.com</span></li>
-                        <li class="flex items-center"><i class="fas fa-phone-alt text-brandGreen w-5 text-base"></i><span class="ml-2 font-semibold text-slate-900 dark:text-white">PBX: (+502) 2508-3316</span></li>
-                        <li class="flex items-center"><i class="fas fa-map-marker-alt text-brandGreen w-5 text-base"></i><span class="ml-2">8a. Av 8-35 Zona 8 de Mixco, Guatemala, Ciudad</span></li>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Acompañamos la alimentación diaria de los hogares guatemaltecos con huevos frescos y productos agropecuarios de alta calidad.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Menú -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4 uppercase tracking-wider">Menú</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="https://huevosdemixco.com/" class="hover:text-avicolaYellow transition">Inicio</a></li>
+                        <li><a href="https://huevosdemixco.com/nosotros/" class="hover:text-avicolaYellow transition">Nosotros</a></li>
+                        <li><a href="https://huevosdemixco.com/productos/" class="hover:text-avicolaYellow transition">Productos</a></li>
+                        <li><a href="https://huevosdemixco.com/contacto/" class="hover:text-avicolaYellow transition">Contacto</a></li>
+                        <li class="pt-2 border-t border-stone-800/80"><a href="privacidad.html" class="hover:text-avicolaYellow transition">Política de Privacidad</a></li>
+                        <li><a href="eliminar-datos.html" class="text-avicolaYellow font-semibold">Eliminación de Datos</a></li>
                     </ul>
                 </div>
-                <div class="md:text-right">
-                    <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-6">Información</h4>
-                    <ul class="space-y-3 text-sm font-light text-slate-700 dark:text-slate-400">
-                        <li><a href="nosotros.html" class="hover:text-brandGreen transition">Nosotros</a></li>
-                        <li><a href="contactenos.html" class="hover:text-brandGreen transition">Contactenos</a></li>
-                        <li><a href="privacidad.html" class="hover:text-brandGreen transition">Política de Privacidad</a></li>
-                        <li><a href="eliminar-datos.html" class="text-brandGreen font-medium transition">Eliminación de Datos</a></li>
+
+                <!-- Columna 3: Ponte en Contacto -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-4 uppercase tracking-wider">Ponte en Contacto</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-avicolaYellow w-4 text-center"></i>
+                            <span>Mixco, Guatemala</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-avicolaYellow w-4 text-center"></i>
+                            <a href="mailto:telemarketing@huevosdemixco.com" class="hover:text-avicolaYellow transition">telemarketing@huevosdemixco.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-avicolaYellow w-4 text-center"></i>
+                            <a href="tel:+50224931200" class="hover:text-avicolaYellow transition">2493-1200</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-avicolaYellow w-4 text-center"></i>
+                            <a href="tel:+50224931212" class="hover:text-avicolaYellow transition">2493-1212</a>
+                        </li>
                     </ul>
                 </div>
+
             </div>
-            <div class="border-t border-slate-200 dark:border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
-                <p class="mb-4 md:mb-0">© 2026 Indissa. All rights reserved.</p>
-                <div class="flex space-x-6 text-sm text-slate-600 dark:text-slate-400">
-                    <a href="#" class="hover:text-brandGreen transition flex items-center">
-                        <i class="fab fa-facebook mr-2 text-base"></i> Facebook
-                    </a>
-                    <a href="#" class="hover:text-brandGreen transition flex items-center">
-                        <i class="fab fa-instagram mr-2 text-base"></i> Instagram
-                    </a>
-                </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 Huevos de Mixco. Todos los derechos reservados.</p>
+                <p>No dudes en comunicarte con nosotros</p>
             </div>
         </div>
     </footer>
 
-    <!-- INVOCACIÓN ÚNICA DEL SCRIPT MAESTRO -->
-    <script src="js/main.js"></script>
+    <!-- Script Menú Móvil -->
+    <script>
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
 </body>
 </html>
